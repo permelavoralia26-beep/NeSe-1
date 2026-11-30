@@ -1,0 +1,7 @@
+[build]
+  command = "npm run build:netlify"
+  publish = "netlify-dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+  STATIC_BUILD = "1"
