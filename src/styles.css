@@ -1234,3 +1234,6 @@
     transform: none;
   }
 }
+
+/* Se Netlify mostra il suo badge in basso, il pulsante WhatsApp sale sopra di esso. */
+body:has(#nl-badge-frame) .floating-whatsapp { bottom: 84px; }
