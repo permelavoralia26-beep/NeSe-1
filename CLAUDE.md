@@ -34,7 +34,7 @@ Rispondimi sempre in italiano semplice: frasi brevi, elenchi puntati, niente par
 - Prezzi sul sito: NO (il cliente non li vuole)
 - Social (Instagram / Facebook): [DA CHIEDERE]
 - Dominio finale: [DA SCEGLIERE, es. riflessicarignano.it], intestato al cliente
-- Stato attuale: DEMO
+- Stato attuale: PRODUZIONE (passaggio richiesto il 01/12/2026 senza materiali: orari, foto, storia, P.IVA, email, social e dominio ancora mancanti)
 
 ---
 

@@ -1,9 +1,13 @@
-# Riflessi · demo del sito
+# Riflessi · sito
 
-Sito one-page per **Riflessi**, parrucchiere in Piazza Carlo Alberto 41, Carignano (TO).
-Stato: **DEMO** (con `noindex`, non va su Google). Regole di lavoro in `CLAUDE.md`.
+Sito di **Riflessi**, parrucchiere in Piazza Carlo Alberto 41, Carignano (TO).
+Stato: **PRODUZIONE** (mancano ancora alcuni dati del cliente: vedi `CONSEGNA.md`). Regole di lavoro in `CLAUDE.md`.
 
-Fatto con TanStack Start, React, Tailwind, shadcn e three.js (React Three Fiber). Compatibile con Lovable.
+Fatto con TanStack Start, React, Tailwind e three.js (React Three Fiber). Compatibile con Lovable.
+
+## Pagine
+
+`/` Home · `/servizi` · `/chi-siamo` · `/contatti` · `/privacy` · `/cookie` · 404
 
 ## Comandi
 
@@ -12,18 +16,20 @@ npm install            # oppure: bun install
 npm run dev            # sviluppo
 npm run typecheck      # controllo dei tipi
 npm run lint           # lint
-npm test               # test
+npm test               # test unitari
 npm run build          # build standard (Lovable / Cloudflare)
-npm run build:netlify  # build statica → cartella netlify-dist/
+npm run build:netlify  # build statica → cartella netlify-dist/ (pagine, 404, sitemap, robots, intestazioni)
+node scripts/check-site.mjs <URL>   # test Playwright di tutto il sito
+node scripts/make-images.mjs        # rigenera og:image e favicon
 ```
+
+## Dove si cambiano i dati
+
+Tutto in `src/lib/salon.ts`: `SITE_URL` (dominio), orari, ragione sociale, P.IVA, email, social, servizi.
+Le parti senza dati non compaiono sul sito; appena compilate tornano da sole.
 
 ## Pubblicazione su Netlify
 
 - Collegando il repository: Netlify legge `netlify.toml` (build `npm run build:netlify`, cartella `netlify-dist`).
-- A mano: trascina la cartella `netlify-dist` su app.netlify.com/drop.
-
-## Cose da sapere
-
-- Dati del salone: `src/lib/salon.ts` (orari e Partita IVA ancora mancanti).
-- Immagini: sono **illustrazioni** generate da `scripts/make-images.mjs`, in attesa delle foto vere del salone.
-- Recensioni: nessuna card finché non arrivano recensioni vere, copiate dalla scheda Google con il nome dell'autore.
+- A mano: carica la cartella `netlify-dist`.
+- Dominio, HTTPS e redirect www: vedi `CONSEGNA.md`.

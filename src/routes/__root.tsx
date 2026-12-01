@@ -12,11 +12,14 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { FloatingWhatsApp, SiteFooter, SiteHeader } from "@/components/site/Site";
 
 function NotFoundComponent() {
   return (
-    <main className="notfound">
-      <div className="code">404</div>
+    <div className="notfound">
+      <div className="code" aria-hidden="true">
+        404
+      </div>
       <h1 style={{ fontSize: 40 }}>
         Pagina <span className="gold-italic">non trovata</span>
       </h1>
@@ -26,7 +29,7 @@ function NotFoundComponent() {
       <Link to="/" className="pill">
         Torna alla home
       </Link>
-    </main>
+    </div>
   );
 }
 
@@ -38,7 +41,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   }, [error]);
 
   return (
-    <main className="notfound">
+    <div className="notfound">
       <h1 style={{ fontSize: 40 }}>La pagina non si è caricata</h1>
       <p style={{ color: "var(--muted-foreground)", maxWidth: 380, lineHeight: 1.7 }}>
         Qualcosa è andato storto. Riprova tra un attimo o torna alla home.
@@ -57,28 +60,35 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
           Torna alla home
         </a>
       </div>
-    </main>
+    </div>
   );
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
-    // Each content route, / included, sets its own title, description and preview image.
+    // Ogni pagina imposta il proprio title, description, canonical e immagine di anteprima.
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
-      // DEMO: il sito non deve finire su Google. Da togliere nella versione da vendere.
-      { name: "robots", content: "noindex, nofollow" },
       { name: "theme-color", content: "#FAF7F2" },
       { title: "Riflessi · Parrucchiere a Carignano" },
       { name: "author", content: "Riflessi" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
+      { rel: "icon", href: "/favicon.ico", sizes: "32x32" },
       { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
-      { rel: "icon", href: "/favicon-32.png", type: "image/png", sizes: "32x32" },
-      { rel: "icon", href: "/favicon.ico", sizes: "any" },
       { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
+      { rel: "manifest", href: "/site.webmanifest" },
+    ],
+    scripts: [
+      {
+        // L'hosting (Netlify) aggiunge un commento HTML (con un a capo) nel <head>: React, che si avvia
+        // sull'intero documento, lo vedrebbe come HTML in più (errore #418). Lo togliamo dalla
+        // pagina già caricata. Il badge di Netlify non viene toccato.
+        children:
+          "[document,document.documentElement,document.head].forEach(function(p){p&&[].slice.call(p.childNodes).forEach(function(n){(n.nodeType===8||(n.nodeType===3&&!n.data.trim()))&&n.remove()})})",
+      },
     ],
   }),
   shellComponent: RootShell,
@@ -106,8 +116,13 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <SiteHeader />
+      <main id="contenuto" className="site" tabIndex={-1}>
+        {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+        <Outlet />
+      </main>
+      <SiteFooter />
+      <FloatingWhatsApp />
     </QueryClientProvider>
   );
 }

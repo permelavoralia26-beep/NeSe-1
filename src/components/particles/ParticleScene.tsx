@@ -78,7 +78,7 @@ const hex = (value: string) => {
 type Props = { progress: RefObject<number>; onReady: () => void };
 
 function Particles({ progress, onReady }: Props) {
-  const { size, viewport, gl } = useThree();
+  const { size, viewport, gl, invalidate } = useThree();
   const mobile = size.width < 700;
   const count = particleCount(mobile);
   const H = viewport.height;
@@ -130,6 +130,18 @@ function Particles({ progress, onReady }: Props) {
 
   const points = useRef<THREE.Points>(null);
   const material = useRef<THREE.ShaderMaterial>(null);
+  // Finché nessuno interagisce la scena resta ferma (risparmia processore e batteria):
+  // al primo scroll, tocco, movimento del mouse o tasto parte l'animazione continua.
+  const live = useRef(false);
+  useEffect(() => {
+    const wake = () => {
+      live.current = true;
+      invalidate();
+    };
+    const events = ["scroll", "pointermove", "touchstart", "wheel", "keydown"] as const;
+    events.forEach((e) => window.addEventListener(e, wake, { passive: true }));
+    return () => events.forEach((e) => window.removeEventListener(e, wake));
+  }, [invalidate]);
   useFrame((state, delta) => {
     const dt = Math.min(delta, 0.1);
     // R3F può copiare l'oggetto uniforms: aggiorniamo sempre quelli del materiale vero.
@@ -154,6 +166,7 @@ function Particles({ progress, onReady }: Props) {
       readyOnce.current = true;
       onReady();
     }
+    if (live.current || Math.abs(smooth.current - (progress.current ?? 0)) > 1e-4) invalidate();
   });
 
   return (
@@ -189,7 +202,12 @@ export default function ParticleScene({
   const [fontsReady, setFontsReady] = useState(false);
   useEffect(() => {
     let alive = true;
-    const done = () => alive && setFontsReady(true);
+    // La scena 3D parte quando il browser è libero, dopo il primo disegno della pagina.
+    const idle = (fn: () => void) =>
+      typeof window.requestIdleCallback === "function"
+        ? window.requestIdleCallback(fn, { timeout: 2000 })
+        : setTimeout(fn, 300);
+    const done = () => idle(() => alive && setFontsReady(true));
     Promise.all([document.fonts.load('600 230px "Cormorant Garamond"'), document.fonts.ready]).then(
       done,
       done,
@@ -202,7 +220,7 @@ export default function ParticleScene({
     <div className="scene" data-scene-ready={ready ? "true" : undefined} aria-hidden="true">
       {fontsReady && (
         <Canvas
-          frameloop={active ? "always" : "never"}
+          frameloop={active ? "demand" : "never"}
           camera={{ position: [0, 0, 7.8], fov: 45 }}
           dpr={[1, 2]}
           gl={{ antialias: false, alpha: true, powerPreference: "high-performance" }}

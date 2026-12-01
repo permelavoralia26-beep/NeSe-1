@@ -35,4 +35,7 @@ use the editor.
 - Keep salon content in a dedicated data module and clearly mark missing supplied content instead of inventing reviews, opening hours or experience figures.
 - Light, elegant palette (ivory / cream / anthracite / champagne gold). Fonts come from @fontsource (self-hosted), never Google Fonts.
 - Update shader uniforms through the material ref (R3F may copy the `uniforms` prop).
-- Static Netlify build: `npm run build:netlify` (STATIC_BUILD=1 → prerender of "/" + `netlify-dist/`). The default `npm run build` stays the Lovable build.
+- Static Netlify build: `npm run build:netlify` (STATIC_BUILD=1 → prerender of every page + `scripts/make-static.mjs` → `netlify-dist/`). Pages are written as `name.html` (not `name/index.html`) so Netlify does not redirect `/servizi` to `/servizi/`, which would break hydration. The default `npm run build` stays the Lovable build.
+- Netlify injects an HTML comment + newline into `<head>`; an inline script in `__root.tsx` removes them before React hydrates (otherwise error #418). Do not hide the Netlify badge: it is part of the free plan.
+- Site-wide data lives in `src/lib/salon.ts`; missing client data is `null` and its section is not rendered (production rule: never invent).
+- `scripts/check-site.mjs <URL>` is the Playwright suite (all pages, 390×844 and 1440×900).

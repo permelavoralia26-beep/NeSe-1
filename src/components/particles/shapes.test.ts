@@ -40,3 +40,25 @@ describe("Riflessi: dati del salone", () => {
   it("il telefono è giusto", () => expect(salon.telephone).toBe("tel:+393396597305"));
   it("mantiene la valutazione Google 4,5", () => expect(salon.rating).toBe(4.5));
 });
+
+describe("Riflessi: servizi", async () => {
+  const { services, serviceWhatsapp } = await import("@/lib/salon");
+  it("ci sono i 6 servizi del cliente, senza prezzi", () => {
+    expect(services.map((s) => s.name)).toEqual([
+      "Taglio",
+      "Piega",
+      "Colore",
+      "Meches e balayage",
+      "Trattamenti",
+      "Acconciature per eventi",
+    ]);
+    expect(JSON.stringify(services)).not.toMatch(/€|euro/i);
+  });
+  it("ogni servizio ha il suo messaggio WhatsApp precompilato", () => {
+    for (const s of services) {
+      const url = new URL(serviceWhatsapp(s));
+      expect(url.pathname).toBe("/393396597305");
+      expect(url.searchParams.get("text")).toBe(`Ciao, vorrei informazioni su: ${s.name}`);
+    }
+  });
+});

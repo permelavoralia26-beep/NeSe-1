@@ -21,9 +21,13 @@ export default defineConfig({
     server: { entry: "server" },
     ...(staticBuild
       ? {
-          // Pagina "/" prerenderizzata, con i meta per l'anteprima su WhatsApp/Facebook.
-          prerender: { enabled: true, crawlLinks: false, failOnError: true },
-          pages: [{ path: "/" }],
+          // Tutte le pagine prerenderizzate in HTML (meta, canonical e contenuti per Google).
+          prerender: { enabled: true, crawlLinks: true, failOnError: true },
+          pages: ["/", "/servizi", "/chi-siamo", "/contatti", "/privacy", "/cookie"].map(
+            (path) => ({
+              path,
+            }),
+          ),
         }
       : {}),
   },

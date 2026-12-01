@@ -1,8 +1,11 @@
 # Riflessi
-- [x] Sito one-page in stile chiaro ed elegante, animazione 3D a tre figure (ciocca → forbici → scritta).
-- [x] Verificare scorrimento, galleria e collegamenti su telefono e computer.
-- [x] Build statica per Netlify.
-- [ ] Ricevere foto originali del salone e dei lavori (ora ci sono illustrazioni).
-- [ ] Ricevere gli orari (ora "Orari da confermare").
-- [ ] Ricevere 3 recensioni vere con il nome (ora solo il riquadro 4,5 su Google).
-- [ ] Ragione sociale, Partita IVA, email, social, dominio.
+- [x] Demo one-page con animazione 3D.
+- [x] Versione definitiva: pagine Home, Servizi, Chi siamo, Contatti, Privacy, Cookie, 404.
+- [x] SEO locale (JSON-LD HairSalon, sitemap, robots, canonical, og:image), test Playwright e Lighthouse.
+- [x] Pubblicata su Netlify (indirizzo provvisorio).
+- [ ] Ragione sociale e Partita IVA (obbligatorie per legge).
+- [ ] Orari, email, social, coordinate GPS.
+- [ ] Foto vere → pagina /galleria.
+- [ ] Storia del salone → Chi siamo.
+- [ ] Recensioni vere con nome → Home.
+- [ ] Dominio del cliente collegato, HTTPS, Search Console.
